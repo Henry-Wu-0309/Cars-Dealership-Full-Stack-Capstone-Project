@@ -1,4 +1,4 @@
-# Best Cars Dealership - Full-Stack Capstone Project
+# fullstack_developer_capstone
 
 An enterprise-grade, multi-tier car dealership web application built as part of the **IBM Full Stack Software Developer Professional Certificate**.
 

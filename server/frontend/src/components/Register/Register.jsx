@@ -18,9 +18,7 @@ const Register = () => {
 
   const register = async (e) => {
     e.preventDefault();
-
     let register_url = window.location.origin + "/djangoapp/register";
-
     const res = await fetch(register_url, {
       method: "POST",
       headers: {
@@ -34,7 +32,6 @@ const Register = () => {
         email: email,
       }),
     });
-
     const json = await res.json();
     if (json.status != null && json.status === "Authenticated") {
       sessionStorage.setItem("username", json.userName);
@@ -72,7 +69,6 @@ const Register = () => {
         </a>
       </div>
       <hr />
-
       <form onSubmit={register}>
         <div className="inputs">
           <div className="input">
@@ -86,7 +82,6 @@ const Register = () => {
               onChange={(e) => setUserName(e.target.value)}
             />
           </div>
-
           <div className="input">
             <img src={user_icon} className="img_icon" alt="First Name" />
             <input
@@ -98,7 +93,6 @@ const Register = () => {
               onChange={(e) => setFirstName(e.target.value)}
             />
           </div>
-
           <div className="input">
             <img src={user_icon} className="img_icon" alt="Last Name" />
             <input
@@ -110,7 +104,6 @@ const Register = () => {
               onChange={(e) => setLastName(e.target.value)}
             />
           </div>
-
           <div className="input">
             <img src={email_icon} className="img_icon" alt="Email" />
             <input
@@ -122,7 +115,6 @@ const Register = () => {
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
-
           <div className="input">
             <img src={password_icon} className="img_icon" alt="password" />
             <input
@@ -135,7 +127,6 @@ const Register = () => {
             />
           </div>
         </div>
-
         <div className="submit_panel">
           <input className="submit" type="submit" value="Register" />
         </div>

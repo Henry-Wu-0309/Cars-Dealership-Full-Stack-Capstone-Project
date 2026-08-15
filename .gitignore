@@ -30,3 +30,6 @@ env/
 venv/
 **/venv/
 **/.venv/
+
+# Archived unrelated courses
+paradise-nursery-shopping-cart/

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cars-dealership-capstone
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: DJANGO_SETTINGS_MODULE
+        value: djangoproj.settings

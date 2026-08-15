@@ -1,0 +1,55 @@
+version: '3.9'
+
+services:
+  # MongoDB Database Service
+  mongo_db:
+    container_name: dealership_mongodb
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    restart: always
+    volumes:
+      - mongo_data:/data/db
+
+  # Node.js & Express Dealership / Review Microservice
+  dealership_service:
+    container_name: dealership_express_api
+    build:
+      context: ./server/database
+      dockerfile: Dockerfile
+    ports:
+      - "3030:3030"
+    environment:
+      - MONGO_URL=mongodb://mongo_db:27017/
+    depends_on:
+      - mongo_db
+    restart: always
+
+  # Sentiment Analyzer Microservice
+  sentiment_analyzer:
+    container_name: sentiment_analyzer_api
+    build:
+      context: ./server/djangoapp/microservices
+      dockerfile: Dockerfile
+    ports:
+      - "5050:5050"
+    restart: always
+
+  # Django Backend Application
+  django_app:
+    container_name: dealership_django_server
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - backend_url=http://dealership_service:3030
+      - sentiment_analyzer_url=http://sentiment_analyzer:5050/
+    depends_on:
+      - dealership_service
+      - sentiment_analyzer
+    restart: always
+
+volumes:
+  mongo_data: {}

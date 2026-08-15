@@ -1,0 +1,8 @@
+requests
+Django
+Pillow
+gunicorn
+python-dotenv
+flask
+nltk
+
